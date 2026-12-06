@@ -22,13 +22,13 @@ const resetCard = () => {
                   8% 85%
                 );
               "
-              class="w-full font-bold flex justify-center items-center h-8 text-[14px] bg-linear-to-t from-black via-[red] to-black border-1 border-[gold] text-[gold] mb-[-12px] tracking-wider z-4 text-shadow-[0_0_2px_black] inset-shadow-[0px_0px_10px_red]"
+              class="w-full font-bold flex justify-center items-center h-8 text-[14px] bg-linear-to-t from-black via-[red] to-black border border-[gold] text-[gold] mb-[-12px] tracking-wider z-4 text-shadow-[0_0_2px_black] inset-shadow-[0px_0px_10px_red]"
               id="pokemonName"
             > 
               NAME
             </div>
             <div
-              class="bg-black h-35 w-full rounded-xl overflow-hidden flex items-end justify-center px-1 pt-1 border-1 border-[gold] relative"
+              class="bg-black h-35 w-full rounded-xl overflow-hidden flex items-end justify-center px-1 pt-1 border  border-[gold] relative"
               id="image"
             >
               <img
@@ -38,12 +38,12 @@ const resetCard = () => {
               />
              <div class=" absolute top-1 left-1 bg-linear-to-t from-[white] to-[red] rounded-full text-[9px] tracking-wide text-[black]   font-bold leading-none px-1  z-1">TYPE</div>
 
-            <div class="absolute top-0 right-0 z-3 bg-linear-to-tl from-[black] via-[green] to-[gold] h-5 w-[34px] rounded-[0_10px] text-sm flex items-center justify-evenly px-[1px] text-white border-1 border-[gold] text-[11px] leading-none italic me-[-1px] mt-[-1px] ">0</div>
+            <div class="absolute top-0 right-0 z-3 bg-linear-to-tl from-[black] via-[green] to-[gold] h-5 w-[34px] rounded-[0_10px] text-sm flex items-center justify-evenly -px-1px text-white border  border-[gold] text-[11px] leading-none italic -me-px -mt-px ">0</div>
 
             </div>
             
             <div
-              class="w-full min-h-10 rounded-lg border-2 border-[gold] flex justify-evenly items-center text-white text-[12px] bg-linear-55 from-black/0 via-[green] to-black/0 divide-x-1 divide-[gold]"
+              class="w-full min-h-10 rounded-lg border-2 border-[gold] flex justify-evenly items-center text-white text-[12px] bg-linear-55 from-black/0 via-[green] to-black/0 divide-x divide-[gold]"
             >
               <div class="w-full text-center" id="height">
                 <i class="fa-solid fa-up-long text-[gold]"></i> Height
@@ -162,7 +162,7 @@ const getDataNames = async (page) => {
     results.map(
       (each) =>
         (cards.innerHTML += `<button onclick="onNameClick(this)" class=" py-2 px-0 sm:p-2 rounded-[10px] bg-linear-to-b from-yellow-300/30 via-black to-black mb-2 text-yellow-300 text-center cursor-pointer  hover:bg-yellow-300 sm:hover:text-xl transition-all ease-in-out duration-200
-             focus:bg-[green] focus:text-[green] focus:border-b-1 focus:border-[green] focus:text-[15px] sm:focus:text-xl" >
+             focus:bg-[green] focus:text-[green] focus:border-b focus:border-[green] focus:text-[15px] sm:focus:text-xl" >
             ${each.name}
         </button>`),
     );
@@ -234,7 +234,7 @@ const cardDisplay = () => {
               />
              <div class=" absolute top-1 left-1 bg-linear-to-t from-[white] to-[red] rounded-full text-[9px] tracking-wide text-[black]   font-bold leading-none px-1 z-1">${apiResponse.types[0]?.type?.name.toUpperCase() || "unknown"}</div> 
 
-             <div class="absolute top-0 right-0 z-3 bg-linear-to-tl from-[black] via-[green] to-[gold] h-5 w-[34px] rounded-[0_10px] text-sm flex items-center justify-evenly px-[1px] text-white border-1 border-[gold] text-[11px] leading-none italic me-[-1px] mt-[-1px] ">${apiResponse.id}</div>`;
+             <div class="absolute top-0 right-0 z-3 bg-linear-to-tl from-[black] via-[green] to-[gold] h-5 w-[34px] rounded-[0_10px] text-sm flex items-center justify-evenly -px-px text-white border  border-[gold] text-[11px] leading-none italic -me-px -mt-px ">${apiResponse.id}</div>`;
 
     document.querySelector("#pokemonName").innerText = apiResponse.name;
     document.querySelector("#height").innerHTML =
@@ -353,7 +353,7 @@ const showSuggestions = (searching) => {
     const suggestionsList = document.getElementById("suggestions");
     suggestionsList.innerHTML = "";
     suggestionsList.classList =
-      "absolute scrollbar-none max-w-[300px] top-full translate-y-1 left-0 right-0 list-none text-yellow-500 bg-black/60 backdrop-blur-sm z-100 rounded-lg text-center border-1 border-yellow-300/50 flex flex-col divide-y-1 divide-yellow-300/50 max-h-90 overflow-auto";
+      "absolute scrollbar-none max-w-[300px] top-full translate-y-1 left-0 right-0 list-none text-yellow-500 bg-black/60 backdrop-blur-sm z-100 rounded-lg text-center border  border-yellow-300/50 flex flex-col divide-y-1 divide-yellow-300/50 max-h-90 overflow-auto";
     if (!searchName) {
       suggestionsList.className = "hidden";
       historySuggestions();
@@ -382,7 +382,7 @@ const historySuggestions = () => {
     }
     suggestionsList.innerHTML = "";
     suggestionsList.classList =
-      "absolute scrollbar-none max-w-[300px] top-full translate-y-1 left-0 right-0 list-none text-yellow-500 bg-black/60 backdrop-blur-sm z-100 rounded-lg text-center border-1 border-yellow-300/50 flex flex-col divide-y-1 divide-yellow-300/50 max-h-90 overflow-auto";
+      "absolute scrollbar-none max-w-[300px] top-full translate-y-1 left-0 right-0 list-none text-yellow-500 bg-black/60 backdrop-blur-sm z-100 rounded-lg text-center border  border-yellow-300/50 flex flex-col divide-y-1 divide-yellow-300/50 max-h-90 overflow-auto";
     searchHistory.map(
       (each, index) =>
         (suggestionsList.innerHTML += `<li class=" flex justify-end items-center transition-all ease-in-out duration-200 text-sm group w-full min-h-7 py-1 relative"><span class="flex w-full justify-center items-center cursor-pointer pe-3 sm:pe-0  sm:group-hover:-translate-x-3 transition-translate ease-in-out duration-300" onclick="searchName('${each}')">${each}</span> <button type="button" onclick="deleteHistory(${index},this)" class=" absolute right-0 sm:scale-0 sm:opacity-0 sm:group-hover:opacity-100 sm:group-hover:scale-[1] sm:translate-x-5 sm:group-hover:-translate-x-0 sm:group-hover:cursor-pointer hover:text-red-500 active:text-red-600  text-yellow-500 text-xs cursor-pointer transition-all ease-in-out duration-300 z-100 h-full sm:min-w-7 deleteHistoryBtn"><i class="fa-solid fa-xmark"></i></button> </i>
