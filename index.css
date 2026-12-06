@@ -1,0 +1,129 @@
+html {
+  scroll-behavior: smooth;
+}
+::-webkit-scrollbar {
+  width: 7px;
+  background: #09090b;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #eab308;
+}
+@media (max-width: 640px) {
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+}
+.delete-slide {
+  animation: slideLeft 350ms ease forwards;
+}
+@keyframes slideLeft {
+  to {
+    transform: translateX(-60px);
+    opacity: 0;
+  }
+}
+.delete-shrink {
+  animation: shrinkHeight 300ms ease forwards;
+}
+@keyframes shrinkHeight {
+  to {
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-width: 0;
+  }
+}
+.pokemon-card {
+  background: linear-gradient(160deg, #131313 0%, #0a0a0a 100%);
+  border: 1px solid #3f3f46;
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.2s ease;
+}
+.pokemon-card:hover {
+  border-color: #eab308;
+}
+.type-badge {
+  background: #eab308;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #09090b;
+}
+.stat-bar-bg {
+  background: #27272a;
+}
+.nav-btn {
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.nav-btn:hover {
+  background: #18181b;
+  color: #eab308;
+}
+.nav-btn:active {
+  color: #facc15;
+}
+.search-input:focus {
+  border-color: #eab308;
+  box-shadow: 0 0 0 1px #eab308;
+  color:goldenrod
+}
+.suggestion-item {
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.suggestion-item:hover {
+  background: #18181b;
+  color: #eab308;
+}
+.history-item span {
+  transition: transform 0.2s ease;
+}
+.history-item:hover span {
+  transform: translateX(-4px);
+}
+.list-item:hover {
+  background: #18181b;
+  color: #eab308;
+}
+.loader-video {
+  background-color: #000;
+  border-radius: 8px;
+}
+@media (max-width: 640px) {
+  #cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#cards {
+  align-content: start;
+  gap: 8px;
+  padding: 10px;
+}
+
+#cards button {
+  width: 100%;
+  margin: 0;
+  padding: 10px 6px;
+  border-radius: 8px;
+  text-align: center;
+  text-transform: capitalize;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#cards button {
+  min-height: 42px;
+  height: auto;
+  flex-shrink: 0;
+}

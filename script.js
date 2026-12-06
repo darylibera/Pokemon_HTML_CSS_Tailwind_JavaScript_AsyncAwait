@@ -75,7 +75,7 @@ const resetCard = () => {
               <h6 class="my-1 text-green-700 text-shadow-[0_1px_1px_black] ">
                 ---- STATS ----
               </h6>
-              <div class="grid grid-cols-14 gap-1 h-20">
+              <div class="grid grid-cols-14 gap-1 h-20 text-black">
                 <div
                   class="h-full flex flex-col justify-between items-center col-span-2"
                 >
@@ -161,7 +161,7 @@ const getDataNames = async (page) => {
     cards.innerHTML = "";
     results.map(
       (each) =>
-        (cards.innerHTML += `<button onclick="onNameClick(this)" class=" py-2 px-0 sm:p-2 rounded-[10px] bg-linear-to-b from-yellow-300/30 via-black to-black mb-2 text-yellow-300 text-center cursor-pointer  hover:bg-yellow-300 sm:hover:text-xl hover:scale-y-1.3 transition-all ease-in-out duration-200
+        (cards.innerHTML += `<button onclick="onNameClick(this)" class=" py-2 px-0 sm:p-2 rounded-[10px] bg-linear-to-b from-yellow-300/30 via-black to-black mb-2 text-yellow-300 text-center cursor-pointer  hover:bg-yellow-300 sm:hover:text-xl transition-all ease-in-out duration-200
              focus:bg-[green] focus:text-[green] focus:border-b-1 focus:border-[green] focus:text-[15px] sm:focus:text-xl" >
             ${each.name}
         </button>`),
@@ -185,46 +185,45 @@ const historyStore = (search) => {
   localStorage.setItem("pokemonSearchHistory", JSON.stringify(searchHistory));
 };
 
- const imageChoosing = () => {
-      const image1 =
-        apiResponse.sprites.versions["generation-ix"].champions.front_default;
-      const image2 =
-        apiResponse.sprites.versions["generation-viii"]["sword-shield"]
-          .front_default;
-      const image3 =
-        apiResponse.sprites.versions["generation-viii"][
-          "brilliant-diamond-shining-pearl"
-        ].front_default;
-      const image4 =
-        apiResponse.sprites.versions["generation-ix"]["legends-za"]
-          .front_default;
-      const image5 =
-        apiResponse.sprites.versions["generation-ix"]["scarlet-violet"]
-          .front_default;
-      const image6 =
-        apiResponse.sprites.versions["generation-viii"]["legends-arceus"]
-          .front_default;
-      const defaultImage =
-        apiResponse.sprites.other["official-artwork"].front_default;
+const imageChoosing = () => {
+  const image1 =
+    apiResponse.sprites.versions["generation-ix"].champions.front_default;
+  const image2 =
+    apiResponse.sprites.versions["generation-viii"]["sword-shield"]
+      .front_default;
+  const image3 =
+    apiResponse.sprites.versions["generation-viii"][
+      "brilliant-diamond-shining-pearl"
+    ].front_default;
+  const image4 =
+    apiResponse.sprites.versions["generation-ix"]["legends-za"].front_default;
+  const image5 =
+    apiResponse.sprites.versions["generation-ix"]["scarlet-violet"]
+      .front_default;
+  const image6 =
+    apiResponse.sprites.versions["generation-viii"]["legends-arceus"]
+      .front_default;
+  const defaultImage =
+    apiResponse.sprites.other["official-artwork"].front_default;
 
-      if (image1) {
-        return image1;
-      } else if (image2) {
-        return image2;
-      } else if (image3) {
-        return image3;
-      } else if (image4) {
-        return image4;
-      } else if (image5) {
-        return image5;
-      } else if (image6) {
-        return image6;
-      } else if (defaultImage) {
-        return defaultImage;
-      } else {
-        return "https://www.freepnglogos.com/uploads/pokeball-png/pokeball-alexa-style-blog-pokemon-inspired-charmander-daily-8.png";
-      }
-    };
+  if (image1) {
+    return image1;
+  } else if (image2) {
+    return image2;
+  } else if (image3) {
+    return image3;
+  } else if (image4) {
+    return image4;
+  } else if (image5) {
+    return image5;
+  } else if (image6) {
+    return image6;
+  } else if (defaultImage) {
+    return defaultImage;
+  } else {
+    return "https://www.freepnglogos.com/uploads/pokeball-png/pokeball-alexa-style-blog-pokemon-inspired-charmander-daily-8.png";
+  }
+};
 
 const cardDisplay = () => {
   try {
@@ -265,18 +264,16 @@ const cardDisplay = () => {
     historyStore(apiResponse.name);
   } catch (error) {
     console.log(error);
-    resetCard()
+    resetCard();
   }
 };
 
-const searchName=async(search)=>{
+const searchName = async (search) => {
   try {
     resetCard();
     hideSuggestions();
     loadingScreen();
-    apiResponse = await fetch(
-      `https://pokeapi.co/api/v2/pokemon/${search}`,
-    );
+    apiResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${search}`);
     if (!apiResponse.ok) {
       resetCard();
       alert("Enter A Listed Name");
@@ -289,7 +286,7 @@ const searchName=async(search)=>{
   } catch (error) {
     console.log(error);
   }
-}
+};
 
 const nextBtnClick = () => {
   if (nextPage) {
@@ -338,7 +335,6 @@ const suggestionClick = (name) => {
   searchName(name.innerText);
 };
 
-
 const hideSuggestions = () => {
   try {
     setTimeout(() => {
@@ -360,7 +356,7 @@ const showSuggestions = (searching) => {
       "absolute scrollbar-none max-w-[300px] top-full translate-y-1 left-0 right-0 list-none text-yellow-500 bg-black/60 backdrop-blur-sm z-100 rounded-lg text-center border-1 border-yellow-300/50 flex flex-col divide-y-1 divide-yellow-300/50 max-h-90 overflow-auto";
     if (!searchName) {
       suggestionsList.className = "hidden";
-      historySuggestions()
+      historySuggestions();
       return;
     }
     const matches = pokemonNames.filter((names) => names.includes(searchName));
@@ -381,8 +377,7 @@ const historySuggestions = () => {
   try {
     const suggestionsList = document.getElementById("suggestions");
     if (searchHistory.length === 0) {
-      suggestionsList.classList =
-      "hidden";
+      suggestionsList.classList = "hidden";
       return;
     }
     suggestionsList.innerHTML = "";
@@ -398,20 +393,22 @@ const historySuggestions = () => {
   }
 };
 
-const deleteHistory = (id,item) => {
+const deleteHistory = (id, item) => {
   try {
-    let deleteItem=item.closest('li')
+    let deleteItem = item.closest("li");
     deleteItem.classList.add("delete-slide");
-    setTimeout(()=>{
-    deleteItem.classList="h-7 opacity-0 delete-shrink";
-    },500)
-    
-  setTimeout(() => {
-    searchHistory.splice(id, 1);
-  localStorage.setItem("pokemonSearchHistory", JSON.stringify(searchHistory));
-  historySuggestions()
-  }, 890);
-    
+    setTimeout(() => {
+      deleteItem.classList = "h-7 opacity-0 delete-shrink";
+    }, 500);
+
+    setTimeout(() => {
+      searchHistory.splice(id, 1);
+      localStorage.setItem(
+        "pokemonSearchHistory",
+        JSON.stringify(searchHistory),
+      );
+      historySuggestions();
+    }, 890);
   } catch (error) {
     console.log(error);
   }
@@ -419,10 +416,10 @@ const deleteHistory = (id,item) => {
 
 document.querySelector("#search").addEventListener("input", showSuggestions);
 document.querySelector("#search").addEventListener("focus", historySuggestions);
-document.addEventListener("pointerdown",(e)=>{
-  const search = document.querySelector("#search")
-  const suggestions= document.querySelector("#suggestions")
-  if(!search.contains(e.target) && !suggestions.contains(e.target)){
-    hideSuggestions()
+document.addEventListener("pointerdown", (e) => {
+  const search = document.querySelector("#search");
+  const suggestions = document.querySelector("#suggestions");
+  if (!search.contains(e.target) && !suggestions.contains(e.target)) {
+    hideSuggestions();
   }
-})
+});

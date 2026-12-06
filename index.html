@@ -3,13 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pokédex · Pokemon</title>
+    <title>POKEDEX Pokemon</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="index.css">
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
@@ -23,129 +24,95 @@
       href="https://www.freepnglogos.com/uploads/pokeball-png/pokeball-alexa-style-blog-pokemon-inspired-charmander-daily-8.png"
       type="image/x-icon"
     />
-    <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      ::-webkit-scrollbar {
-        width: 8px;
-        background: #0a0a0a;
-      }
-      ::-webkit-scrollbar-track {
-        background: #0a0a0a;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #3f3f46;
-        border-radius: 8px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #eab308;
-      }
-      @media (max-width: 640px) {
-        ::-webkit-scrollbar {
-          width: 4px;
-        }
-      }
-      .delete-slide {
-        animation: slideLeft 400ms ease forwards;
-      }
-      @keyframes slideLeft {
-        to {
-          transform: translateX(-80px);
-          opacity: 0;
-        }
-      }
-      .delete-shrink {
-        animation: shrinkHeight 350ms ease forwards;
-      }
-      @keyframes shrinkHeight {
-        to {
-          height: 0;
-          padding-top: 0;
-          padding-bottom: 0;
-          margin-top: 0;
-          margin-bottom: 0;
-          border-width: 0;
-        }
-      }
-      .pokemon-card {
-        background: linear-gradient(160deg, #18181b 0%, #0c0c0d 100%);
-        border: 1px solid #3f3f46;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-      }
-      .type-badge {
-        background: #dc2626;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-      }
-    </style>
   </head>
-  <body
-    class="bg-[#09090b] min-h-screen text-zinc-200 antialiased"
-    style="font-family: &quot;Sour Gummy&quot;, sans-serif"
-  >
-    <header
-      class="flex justify-center items-center mb-2 border-b border-zinc-800 bg-[#0c0c0e]"
-      style="font-family: &quot;Bubblegum Sans&quot;, sans-serif"
-    >
-      <h1 class="text-[42px] font-bold text-yellow-400 tracking-widest inline">
-        P
-      </h1>
-      <img
-        class="w-[26px] me-1 opacity-90"
-        src="https://www.freepnglogos.com/uploads/pokeball-png/pokeball-alexa-style-blog-pokemon-inspired-charmander-daily-8.png"
-        alt="o"
-      />
-      <h1 class="text-[42px] font-bold text-yellow-400 tracking-widest inline">
-        kemon
-      </h1>
-      <div class="h-16 overflow-hidden p-1">
+  <body class="bg-[#09090b] min-h-screen text-zinc-300 antialiased">
+    <header class="border-b-2 border-yellow-500/60 bg-[#0c0c0e]">
+      <div
+        class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-2"
+      >
+        <h1
+          class="text-[28px] font-bold text-yellow-400 tracking-widest"
+          style="font-family: 'Bubblegum Sans', sans-serif"
+        >
+          P
+        </h1>
         <img
-          class="h-full w-full object-contain"
-          src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ix/champions/25.webp"
-          alt="pikachu"
+          class="w-[20px] opacity-90 -ms-1"
+          src="https://www.freepnglogos.com/uploads/pokeball-png/pokeball-alexa-style-blog-pokemon-inspired-charmander-daily-8.png"
+          alt="o"
         />
+        <h1
+          class="text-[28px] font-bold text-yellow-400 tracking-widest -ms-1"
+          style="font-family: 'Bubblegum Sans', sans-serif"
+        >
+          kemon
+        </h1>
+        <div class="h-10 overflow-hidden ml-1">
+          <img
+            class="h-full w-full object-contain"
+            src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ix/champions/25.webp"
+            alt="pikachu"
+          />
+        </div>
+        <span
+          class="ml-auto text-xs text-yellow-500/50 hidden sm:block tracking-widest uppercase font-semibold"
+          >Pokedex</span
+        >
       </div>
     </header>
 
     <main
-      class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 gap-2 p-2 sm:p-3 max-w-[1600px] mx-auto"
+      class="max-w-[1600px] mx-auto grid grid-cols-1 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-3 p-3 sm:p-4"
+      style="min-height: calc(100vh - 60px)"
     >
       <aside
-        class="bg-[#0c0c0e] col-span-1 sm:col-span-2 md:col-span-2 lg:col-span-2 border border-zinc-800 mx-1 sm:mx-2 max-h-[80vh] rounded-xl relative overflow-hidden text-sm sm:text-base"
+        class="col-span-1 sm:col-span-1 md:col-span-2 lg:col-span-2 bg-[#0c0c0e] border border-[gold]/60 rounded-xl overflow-hidden relative max-h-[82vh] flex flex-col"
       >
+        <div class="px-4 py-3 border-b border-[gold]/70 flex items-center gap-2">
+          <span class="text-yellow-500 leading-none text-2xl -mt-1">&bull;</span>
+          <h2
+            class="text-xs font-semibold text-yellow-500 tracking-widest uppercase"
+          >
+            POKEDEX List
+          </h2>
+        </div>
         <div
           id="cards"
-          class="flex flex-col divide-y divide-zinc-800 tracking-wide overflow-auto max-h-[76vh] overflow-x-hidden pb-[40px]"
+          class=" grid grid-cols-2 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 divide-y divide-zinc-800/80 overflow-y-auto overflow-x-hidden text-sm [&::-webkit-scrollbar]:hidden"
         ></div>
         <div
-          class="bg-zinc-900 h-[40px] flex justify-between items-center absolute bottom-0 left-0 right-0 border-t border-zinc-800 text-zinc-300 font-medium"
+          class="h-[42px] flex items-center border-t border-yellow-500/70 bg-zinc-900/50 shrink-0"
         >
           <button
             onclick="previousBtnClick()"
-            class="w-[50%] hover:bg-zinc-800 hover:text-yellow-400 h-full flex justify-center items-center active:text-yellow-300 cursor-pointer transition-colors rounded-bl-xl"
+            class="nav-btn w-1/2 h-full flex items-center justify-center gap-2 text-xs text-[gold]/90 font-medium tracking-wide cursor-pointer"
           >
-            <i class="fa-solid fa-angles-left text-xs"></i>
-            <div class="hidden sm:block ml-2 text-xs tracking-wider">PREV</div>
+            <i class="fa-solid fa-angles-left text-[10px]"></i>
+            <span class="hidden sm:inline">PREV</span>
           </button>
-          <div class="h-4 w-px bg-zinc-700"></div>
+          <div class="h-4 w-px bg-yellow-500/70"></div>
           <button
             onclick="nextBtnClick()"
-            class="w-[50%] hover:bg-zinc-800 hover:text-yellow-400 h-full flex justify-center items-center active:text-yellow-300 cursor-pointer transition-colors rounded-br-xl"
+            class="nav-btn w-1/2 h-full flex items-center justify-center gap-2 text-xs text-[gold]/90 font-medium tracking-wide cursor-pointer"
           >
-            <div class="hidden sm:block mr-2 text-xs tracking-wider">NEXT</div>
-            <i class="fa-solid fa-angles-right text-xs"></i>
+            <span class="hidden sm:inline">NEXT</span>
+            <i class="fa-solid fa-angles-right text-[10px]"></i>
           </button>
         </div>
       </aside>
 
-      <div class="col-span-2 sm:col-span-3 md:col-span-4 lg:col-span-5 mx-2">
-        <div class="flex h-20 justify-center items-center gap-2 sm:gap-3">
-          <div class="relative min-w-0 w-[300px]">
+      <section
+        class="col-span-1 sm:col-span-3 md:col-span-4 lg:col-span-5 flex flex-col gap-4"
+      >
+        <div
+          class="flex items-center gap-2 bg-[#0c0c0e] border border-[gold]/10 rounded-xl p-2 focus-within:border-[gold]/50 transition-colors"
+        >
+          <div class="relative flex-1 min-w-0">
             <input
-              class="h-[46px] rounded-full px-5 font-medium text-zinc-100 w-full focus:outline-none tracking-wide border border-zinc-700 bg-[#0c0c0e] focus:border-yellow-500/70 transition-colors placeholder:text-zinc-500"
+              class="search-input w-full h-[42px] rounded-lg px-4 text-sm font-medium text-zinc-100 bg-transparent border border-[gold]/70 focus:outline-none placeholder:text-[gold]/50 transition-all"
               type="search"
               id="search"
-              placeholder="Search Pokémon..."
+              placeholder="Search by name or ID..."
               autocomplete="off"
             />
             <ul id="suggestions" class="hidden"></ul>
@@ -153,18 +120,34 @@
           <button
             onclick="onSearchBtnClick()"
             type="button"
-            class="text-zinc-900 font-semibold py-[10px] px-4 sm:px-5 rounded-full border border-yellow-500 bg-yellow-500 hover:bg-yellow-400 hover:border-yellow-400 active:bg-yellow-600 transition-colors text-sm tracking-wide cursor-pointer"
+            class="h-[42px] px-5 rounded-lg bg-yellow-500 hover:bg-yellow-400 active:bg-yellow-600 text-zinc-900 text-sm font-semibold tracking-wide transition-colors cursor-pointer shrink-0"
           >
             Search
           </button>
         </div>
 
         <div
-          class="flex justify-center items-center h-[60vh]"
+          class="flex-1 flex items-center justify-center rounded-xl bg-[#0c0c0e]/50 border border-dashed border-[gold]/30 p-4 min-h-[400px]"
           id="pokemon"
         ></div>
-      </div>
+      </section>
     </main>
+
+    <footer class="border-t border-yellow-500/70 bg-[#0c0c0e] py-4 mt-auto">
+      <div
+        class="max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center justify-between text-[11px] text-yellow-500/70"
+      >
+        <span>Data provided by &copy;<span class="text-yellow-500/90 font-bold"> PokeAPI</span></span>
+
+        <span>Designed by <span class="text-yellow-500/90 font-bold">Dary</span></span>
+
+        <span
+          style="font-family: 'Bubblegum Sans', sans-serif"
+          class="text-yellow-500/70 tracking-widest"
+          >POKEDEX</span
+        >
+      </div>
+    </footer>
   </body>
   <script src="./script.js"></script>
 </html>
