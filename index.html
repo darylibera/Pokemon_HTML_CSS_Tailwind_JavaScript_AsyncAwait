@@ -3,15 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pokemon</title>
-    <!-- font -->
+    <title>Pokédex · Pokemon</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
-    <!-- fontawsome -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
@@ -19,9 +17,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <!-- tail -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- faavic -->
     <link
       rel="shortcut icon"
       href="https://www.freepnglogos.com/uploads/pokeball-png/pokeball-alexa-style-blog-pokemon-inspired-charmander-daily-8.png"
@@ -32,41 +28,36 @@
         scroll-behavior: smooth;
       }
       ::-webkit-scrollbar {
-        width: 9px;
-        background-color: black;
-        border-radius: 0px 100px 100px 0px;
+        width: 8px;
+        background: #0a0a0a;
       }
       ::-webkit-scrollbar-track {
-        background: #000;
-        border: 1px solid gold;
-        border-radius: 0px 100px 100px 0px;
+        background: #0a0a0a;
       }
       ::-webkit-scrollbar-thumb {
-        background-color: gold;
-        border-radius: 0px 100px 100px 0px;
+        background: #3f3f46;
+        border-radius: 8px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #eab308;
       }
       @media (max-width: 640px) {
         ::-webkit-scrollbar {
-          width: 5px;
-          background-color: black;
-          border-radius: 0px 100px 100px 0px;
+          width: 4px;
         }
       }
       .delete-slide {
-        animation: slideLeft 500ms ease forwards;
+        animation: slideLeft 400ms ease forwards;
       }
-
       @keyframes slideLeft {
         to {
-          transform: translateX(-120px);
+          transform: translateX(-80px);
           opacity: 0;
         }
       }
-
       .delete-shrink {
-        animation: shrinkHeight 400ms ease forwards;
+        animation: shrinkHeight 350ms ease forwards;
       }
-
       @keyframes shrinkHeight {
         to {
           height: 0;
@@ -77,74 +68,84 @@
           border-width: 0;
         }
       }
+      .pokemon-card {
+        background: linear-gradient(160deg, #18181b 0%, #0c0c0d 100%);
+        border: 1px solid #3f3f46;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      }
+      .type-badge {
+        background: #dc2626;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
     </style>
   </head>
   <body
-    class="bg-black"
+    class="bg-[#09090b] min-h-screen text-zinc-200 antialiased"
     style="font-family: &quot;Sour Gummy&quot;, sans-serif"
   >
     <header
-      class="flex justify-center items-center mb-2 border-b-1 border-[gold]"
+      class="flex justify-center items-center mb-2 border-b border-zinc-800 bg-[#0c0c0e]"
       style="font-family: &quot;Bubblegum Sans&quot;, sans-serif"
     >
-      <h1 class="text-[45px] font-bold text-[yellow] tracking-widest inline">
+      <h1 class="text-[42px] font-bold text-yellow-400 tracking-widest inline">
         P
       </h1>
       <img
-        class="w-[29px] me-1"
+        class="w-[26px] me-1 opacity-90"
         src="https://www.freepnglogos.com/uploads/pokeball-png/pokeball-alexa-style-blog-pokemon-inspired-charmander-daily-8.png"
         alt="o"
       />
-      <h1 class="text-[45px] font-bold text-[yellow] tracking-widest inline">
+      <h1 class="text-[42px] font-bold text-yellow-400 tracking-widest inline">
         kemon
       </h1>
-      <div class="h-17 overflow-hidden p-1">
+      <div class="h-16 overflow-hidden p-1">
         <img
           class="h-full w-full object-contain"
           src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ix/champions/25.webp"
-          alt=""
+          alt="pikachu"
         />
       </div>
     </header>
 
     <main
-      class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 gap-1"
+      class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 gap-2 p-2 sm:p-3 max-w-[1600px] mx-auto"
     >
       <aside
-        class="bg-black col-span-1 sm:col-span-2 md:col-span-2 lg:col-span-2 border-1 border-yellow-300 mx-1 sm:mx-2 max-h-[80vh] rounded-[6px] sm:rounded-[9px] relative overflow-hidden text-sm sm:text-lg"
+        class="bg-[#0c0c0e] col-span-1 sm:col-span-2 md:col-span-2 lg:col-span-2 border border-zinc-800 mx-1 sm:mx-2 max-h-[80vh] rounded-xl relative overflow-hidden text-sm sm:text-base"
       >
         <div
           id="cards"
-          class="flex flex-col rounded-[5px] sm:rounded-[10px] divide-y-1 divide-yellow-300 tracking-wider overflow-auto max-h-[76vh] overflow-x-hidden pb-[40px] me-[-1px]"
+          class="flex flex-col divide-y divide-zinc-800 tracking-wide overflow-auto max-h-[76vh] overflow-x-hidden pb-[40px]"
         ></div>
         <div
-          class="bg-black h-[40px] flex justify-between items-center bg-yellow-300 absolute bottom-0 left-0 right-0 rounded-[0_0_4px_4px] sm:rounded-[0_0_8px_8px] ps-[1px] border-t-1 border-[gold] text-black font-semibold"
+          class="bg-zinc-900 h-[40px] flex justify-between items-center absolute bottom-0 left-0 right-0 border-t border-zinc-800 text-zinc-300 font-medium"
         >
           <button
             onclick="previousBtnClick()"
-            class="w-[50%] ms-[-1px] hover:text-sm hover:bg-[black] hover:text-[yellow] h-full flex justify-center items-center active:text-[gold] active:bg-[black] cursor-pointer"
+            class="w-[50%] hover:bg-zinc-800 hover:text-yellow-400 h-full flex justify-center items-center active:text-yellow-300 cursor-pointer transition-colors rounded-bl-xl"
           >
-            <i class="fa-solid fa-angles-left"></i>
-            <div class="hidden sm:block">PREVIOUS</div>
+            <i class="fa-solid fa-angles-left text-xs"></i>
+            <div class="hidden sm:block ml-2 text-xs tracking-wider">PREV</div>
           </button>
+          <div class="h-4 w-px bg-zinc-700"></div>
           <button
             onclick="nextBtnClick()"
-            class="w-[50%] hover:text-sm hover:bg-[black] hover:text-[yellow] active:text-[gold] active:bg-[black] h-full flex justify-center items-center cursor-pointer"
+            class="w-[50%] hover:bg-zinc-800 hover:text-yellow-400 h-full flex justify-center items-center active:text-yellow-300 cursor-pointer transition-colors rounded-br-xl"
           >
-            <div class="hidden sm:block">NEXT</div>
-            <i class="fa-solid fa-angles-right"></i>
+            <div class="hidden sm:block mr-2 text-xs tracking-wider">NEXT</div>
+            <i class="fa-solid fa-angles-right text-xs"></i>
           </button>
         </div>
       </aside>
 
       <div class="col-span-2 sm:col-span-3 md:col-span-4 lg:col-span-5 mx-2">
-        <div class="flex h-20 justify-center items-center sm:gap-4">
+        <div class="flex h-20 justify-center items-center gap-2 sm:gap-3">
           <div class="relative min-w-0 w-[300px]">
             <input
-              class="h-[50px] rounded-[25px_0_0_25px] sm:rounded-full px-5 font-semibold text-yellow-300 w-full focus:outline-none tracking-wide border-1 border-yellow-300 bg-black focus:border-2"
+              class="h-[46px] rounded-full px-5 font-medium text-zinc-100 w-full focus:outline-none tracking-wide border border-zinc-700 bg-[#0c0c0e] focus:border-yellow-500/70 transition-colors placeholder:text-zinc-500"
               type="search"
               id="search"
-              placeholder="Search Pokemon"
+              placeholder="Search Pokémon..."
               autocomplete="off"
             />
             <ul id="suggestions" class="hidden"></ul>
@@ -152,7 +153,7 @@
           <button
             onclick="onSearchBtnClick()"
             type="button"
-            class="text-yellow-300 font-semibold py-[9px] px-2 sm:px-4 rounded-[0_25px_25px_0] sm:rounded-full ms-[-1px] border-2 border-yelllow-300 text-lg hover:bg-yellow-300 hover:text-black hover:border-yellow-300 active:text-[gold] active:bg-black cursor-pointer"
+            class="text-zinc-900 font-semibold py-[10px] px-4 sm:px-5 rounded-full border border-yellow-500 bg-yellow-500 hover:bg-yellow-400 hover:border-yellow-400 active:bg-yellow-600 transition-colors text-sm tracking-wide cursor-pointer"
           >
             Search
           </button>
